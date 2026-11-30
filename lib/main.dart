@@ -460,6 +460,96 @@ class AppLocalizations {
           'Date Reminder: Fixed Events y Christian Peixoto mantienen una estricta política de tolerancia cero hacia el Abuso y la Explotación Sexual Infantil (CSAE). Nuestra aplicación no permite, facilita ni distribuye ningún contenido relacionado con material de abuso sexual infantil (CSAM) ni la puesta en peligro de menores.\n\n'
           'Si encuentras algún contenido inapropiado o ilegal relacionado con la seguridad infantil dentro de nuestro ecosistema, puedes denunciarlo de inmediato poniéndote en contacto con nosotros en christianpeixotobrasil@gmail.com, y se tomarán las medidas oportunas.',
     },
+    'zh': {
+      'appTitle': 'Date Reminder: 固定日程提醒',
+      'tabMilestones': '年度纪念',
+      'tabRecurring': '周期提醒',
+      'noEvents': '还没有添加任何日程，点击 + 添加一个吧！',
+      'noRecurring': '还没有每周或每月提醒，点击 + 添加一个吧！',
+      'addEvent': '添加日程',
+      'editEvent': '编辑日程',
+      'description': '描述',
+      'pickDate': '选择日期',
+      'startsOn': '开始日期',
+      'cancel': '取消',
+      'save': '保存',
+      'add': '添加',
+      'deleteTitle': '删除日程？',
+      'deleteAction': '删除',
+      'csvShareText': '这是我的日程 CSV 导出文件。',
+      'notificationTitle': '即将到来的日程提醒！',
+      'notificationBody': '即将发生！',
+      'settings': '设置',
+      'language': '语言',
+      'appearance': '外观',
+      'themeMode': '主题模式',
+      'lightTheme': '浅色',
+      'darkTheme': '深色',
+      'systemTheme': '跟随系统',
+      'dataManagement': '数据管理',
+      'exportCsv': '导出日程 (CSV)',
+      'importCsv': '导入日程 (CSV)',
+      'importSuccess': '日程导入成功！',
+      'importFailed': '导入 CSV 文件失败。',
+      'category': '类别',
+      'catBirthday': '生日',
+      'catAnniversary': '纪念日 / 婚礼',
+      'catMemorial': '追思 / 忌日',
+      'catWork': '工作与职业',
+      'catGraduation': '毕业与学业',
+      'catHome': '家居与生活',
+      'catPet': '宠物纪念',
+      'catHealth': '健康与健身',
+      'catMedication': '用药',
+      'catFinance': '薪资与账单',
+      'catRoutine': '日常与家务',
+      'catOther': '其他日程',
+      'remindBefore': '提前提醒',
+      'remind0': '日程当天',
+      'remind1': '提前 1 天',
+      'remind3': '提前 3 天',
+      'remind7': '提前 1 周',
+      'repeat': '重复',
+      'recYearly': '每年（固定日期）',
+      'recMonthly': '每月（每月几号）',
+      'recBiweekly': '每 2 周',
+      'recWeekly': '每周（星期几）',
+      'dayOfWeek': '星期几',
+      'dayOfMonth': '每月几号',
+      'everyBiweekly': '每 2 周',
+      'everyDayOfMonth': '每月第',
+      'weekday1': '星期一',
+      'weekday2': '星期二',
+      'weekday3': '星期三',
+      'weekday4': '星期四',
+      'weekday5': '星期五',
+      'weekday6': '星期六',
+      'weekday7': '星期日',
+      'privacyPolicy': '隐私政策',
+      'privacyDialogTitle': '隐私政策与数据声明',
+      'privacyDialogBody':
+          'Date Reminder: Fixed Events 会将您的所有日程保存在本地设备上，不会在外部服务器上收集、存储或共享任何个人身份信息。本地通知仅用于您安排的提醒。\n\n继续使用前，请阅读并同意我们的隐私政策。',
+      'viewPrivacyPolicy': '阅读完整隐私政策',
+      'agreeAndContinue': '同意并继续',
+      'declineAndExit': '拒绝',
+      'privacyFullText':
+          'Date Reminder: Fixed Events 隐私政策与儿童安全标准\n\n'
+          '生效日期：2026年11月15日\n\n'
+          'Christian Peixoto 将 Date Reminder: Fixed Events 构建为一款免费应用。本服务由 Christian Peixoto 提供，按现状提供使用。\n\n'
+          '信息收集与使用\n'
+          'Date Reminder: Fixed Events 不会在外部服务器上收集、存储或共享任何个人身份信息（例如您的姓名、电子邮箱地址、电话号码或精确位置）。\n\n'
+          '儿童隐私\n'
+          '本应用不会故意收集 13 岁以下儿童的个人身份信息。\n\n'
+          '隐私政策变更\n'
+          '我们可能会不时更新隐私政策。建议您定期查看本页面以了解任何变更。\n\n'
+          '联系我们\n'
+          '如果您对本隐私政策有任何问题或建议，请通过以下邮箱联系我们：christianpeixotobrasil@gmail.com。\n\n'
+          '---\n\n'
+          '附录：儿童安全标准与 CSAE 政策\n\n'
+          '生效日期：2026年11月15日\n\n'
+          'Date Reminder: Fixed Events 与 Christian Peixoto 对儿童性虐待与剥削（CSAE）采取严格的零容忍政策。我们的应用不允许、不促成也不分发任何与儿童性虐待材料（CSAM）或危害未成年人相关的任何内容。\n\n'
+          '如果您在我们的生态系统中发现任何与儿童安全相关的不当或违法内容，请立即联系 christianpeixotobrasil@gmail.com 进行举报，我们将采取适当措施。',
+    },
   };
 
   String get(String key) {
@@ -496,7 +586,7 @@ class AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
 
   @override
   bool isSupported(Locale locale) =>
-      ['en', 'pt', 'es'].contains(locale.languageCode);
+      ['en', 'pt', 'es', 'zh'].contains(locale.languageCode);
 
   @override
   Future<AppLocalizations> load(Locale locale) async {
@@ -612,6 +702,7 @@ class EventTrackerAppState extends State<EventTrackerApp> {
         Locale('pt', ''),
         Locale('pt', 'BR'),
         Locale('es', ''),
+        Locale('zh', ''),
       ],
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
@@ -2103,6 +2194,8 @@ class SettingsScreen extends StatelessWidget {
       selectedLangValue = currentLocale.countryCode == 'BR' ? 'pt_BR' : 'pt';
     } else if (currentLocale.languageCode == 'es') {
       selectedLangValue = 'es';
+    } else if (currentLocale.languageCode == 'zh') {
+      selectedLangValue = 'zh';
     }
 
     return Scaffold(
@@ -2143,6 +2236,10 @@ class SettingsScreen extends StatelessWidget {
                 DropdownMenuItem(
                   value: 'es',
                   child: Text('Español 🇪🇸'),
+                ),
+                DropdownMenuItem(
+                  value: 'zh',
+                  child: Text('简体中文 🇨🇳'),
                 ),
               ],
               onChanged: (String? val) {
