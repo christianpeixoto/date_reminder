@@ -260,8 +260,7 @@ class AppLocalizations {
       'viewPrivacyPolicy': 'Read Full Privacy Policy',
       'agreeAndContinue': 'Agree & Continue',
       'declineAndExit': 'Decline',
-      'privacyFullText':
-          'Privacy Policy & Child Safety Standards for Date Reminder: Fixed Events\n\n'
+      'privacyFullText': 'Privacy Policy & Child Safety Standards for Date Reminder: Fixed Events\n\n'
           'Effective Date: November 15, 2026\n\n'
           'Christian Peixoto built the Date Reminder: Fixed Events app as a Free app. This service is provided by Christian Peixoto and is intended for use as is.\n\n'
           'Information Collection and Use\n'
@@ -351,8 +350,7 @@ class AppLocalizations {
       'viewPrivacyPolicy': 'Ler Política de Privacidade Completa',
       'agreeAndContinue': 'Concordar e Continuar',
       'declineAndExit': 'Recusar',
-      'privacyFullText':
-          'Política de Privacidade e Padrões de Segurança Infantil para Date Reminder: Fixed Events\n\n'
+      'privacyFullText': 'Política de Privacidade e Padrões de Segurança Infantil para Date Reminder: Fixed Events\n\n'
           'Data de Entrada em Vigor: 15 de novembro de 2026\n\n'
           'Christian Peixoto criou a aplicação Date Reminder: Fixed Events como uma aplicação Gratuita. Este serviço é fornecido por Christian Peixoto e destina-se a ser utilizado tal como está.\n\n'
           'Recolha e Utilização de Informações\n'
@@ -442,8 +440,7 @@ class AppLocalizations {
       'viewPrivacyPolicy': 'Leer Política de Privacidad Completa',
       'agreeAndContinue': 'Aceptar y Continuar',
       'declineAndExit': 'Rechazar',
-      'privacyFullText':
-          'Política de Privacidad y Estándares de Seguridad Infantil para Date Reminder: Fixed Events\n\n'
+      'privacyFullText': 'Política de Privacidad y Estándares de Seguridad Infantil para Date Reminder: Fixed Events\n\n'
           'Fecha de entrada en vigor: 15 de noviembre de 2026\n\n'
           'Christian Peixoto creó la aplicación Date Reminder: Fixed Events como una aplicación Gratuita. Este servicio es proporcionado por Christian Peixoto y está destinado a utilizarse tal cual.\n\n'
           'Recopilación y uso de la información\n'
@@ -532,8 +529,7 @@ class AppLocalizations {
       'viewPrivacyPolicy': '阅读完整隐私政策',
       'agreeAndContinue': '同意并继续',
       'declineAndExit': '拒绝',
-      'privacyFullText':
-          'Date Reminder: Fixed Events 隐私政策与儿童安全标准\n\n'
+      'privacyFullText': 'Date Reminder: Fixed Events 隐私政策与儿童安全标准\n\n'
           '生效日期：2026年11月15日\n\n'
           'Christian Peixoto 将 Date Reminder: Fixed Events 构建为一款免费应用。本服务由 Christian Peixoto 提供，按现状提供使用。\n\n'
           '信息收集与使用\n'
@@ -1075,7 +1071,8 @@ class _EventListScreenState extends State<EventListScreen>
 
     if (triggerTime == null) return;
 
-    const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
+    const AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
       'event_channel_id',
       'Event Reminders',
       channelDescription: 'Notifications for upcoming saved events',
@@ -1218,7 +1215,8 @@ class _EventListScreenState extends State<EventListScreen>
     RecurrenceType? initialRecurrence,
   }) {
     final isEditing = event != null;
-    final descController = TextEditingController(text: event?.description ?? '');
+    final descController =
+        TextEditingController(text: event?.description ?? '');
     DateTime selectedDate = event?.date ?? DateTime.now();
 
     RecurrenceType selectedRecurrence =
@@ -1254,7 +1252,8 @@ class _EventListScreenState extends State<EventListScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(isEditing ? l10n.get('editEvent') : l10n.get('addEvent')),
+                  Text(
+                      isEditing ? l10n.get('editEvent') : l10n.get('addEvent')),
                   if (!isEditing) ...[
                     const SizedBox(height: 4),
                     Text(
@@ -1440,7 +1439,8 @@ class _EventListScreenState extends State<EventListScreen>
                           final dayNum = index + 1;
                           return DropdownMenuItem(
                             value: dayNum,
-                            child: Text('${l10n.get('everyDayOfMonth')} $dayNum'),
+                            child:
+                                Text('${l10n.get('everyDayOfMonth')} $dayNum'),
                           );
                         }),
                         onChanged: (val) {
@@ -1594,8 +1594,8 @@ class _EventListScreenState extends State<EventListScreen>
       builder: (BuildContext context) {
         return AlertDialog(
           title: Text(l10n.get('deleteTitle')),
-          content: Text(
-              'Are you sure you want to remove "${event.description}"?'),
+          content:
+              Text('Are you sure you want to remove "${event.description}"?'),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
@@ -1701,52 +1701,56 @@ class _EventListScreenState extends State<EventListScreen>
                                 ],
                               ),
                             ),
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                IconButton(
-                                  constraints: const BoxConstraints(),
-                                  padding: const EdgeInsets.all(6),
-                                  icon: Icon(Icons.edit_outlined,
-                                      size: 18, color: Colors.grey.shade400),
-                                  tooltip: l10n.get('editEvent'),
-                                  onPressed: () =>
-                                      _showEventDialog(event: event),
-                                ),
-                                const SizedBox(width: 4),
-                                PopupMenuButton<String>(
-                                  constraints: const BoxConstraints(),
-                                  padding: EdgeInsets.zero,
-                                  icon: Icon(Icons.more_vert,
-                                      size: 18, color: Colors.grey.shade400),
-                                  onSelected: (value) {
-                                    if (value == 'delete') {
-                                      _confirmDelete(event);
-                                    }
-                                  },
-                                  itemBuilder: (BuildContext context) => [
-                                    PopupMenuItem<String>(
-                                      value: 'delete',
-                                      child: Row(
-                                        children: [
-                                          const Icon(Icons.delete_outline,
-                                              size: 18, color: Colors.red),
-                                          const SizedBox(width: 8),
-                                          Text(
-                                            l10n.get('deleteAction'),
-                                            style: const TextStyle(
-                                                color: Colors.red, fontSize: 14),
-                                          ),
-                                        ],
+                          ],
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            IconButton(
+                              constraints: const BoxConstraints(
+                                minWidth: 32,
+                                minHeight: 32,
+                              ),
+                              padding: const EdgeInsets.all(6),
+                              icon: Icon(Icons.edit_outlined,
+                                  size: 18, color: Colors.grey.shade400),
+                              tooltip: l10n.get('editEvent'),
+                              onPressed: () => _showEventDialog(event: event),
+                            ),
+                            PopupMenuButton<String>(
+                              constraints: const BoxConstraints(
+                                minWidth: 32,
+                                minHeight: 32,
+                              ),
+                              padding: EdgeInsets.zero,
+                              icon: Icon(Icons.more_vert,
+                                  size: 18, color: Colors.grey.shade400),
+                              onSelected: (value) {
+                                if (value == 'delete') {
+                                  _confirmDelete(event);
+                                }
+                              },
+                              itemBuilder: (BuildContext context) => [
+                                PopupMenuItem<String>(
+                                  value: 'delete',
+                                  child: Row(
+                                    children: [
+                                      const Icon(Icons.delete_outline,
+                                          size: 18, color: Colors.red),
+                                      const SizedBox(width: 8),
+                                      Text(
+                                        l10n.get('deleteAction'),
+                                        style: const TextStyle(
+                                            color: Colors.red, fontSize: 14),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ],
                             ),
                           ],
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 4),
                         const Divider(height: 1, thickness: 0.5),
                         const SizedBox(height: 12),
                         Row(
@@ -1880,11 +1884,17 @@ class _EventListScreenState extends State<EventListScreen>
           controller: _tabController,
           tabs: [
             Tab(
-              icon: const Icon(Icons.cake_outlined),
+              icon: Badge(
+                label: Text('${milestones.length}'),
+                child: const Icon(Icons.cake_outlined),
+              ),
               text: l10n.get('tabMilestones'),
             ),
             Tab(
-              icon: const Icon(Icons.repeat),
+              icon: Badge(
+                label: Text('${recurring.length}'),
+                child: const Icon(Icons.repeat),
+              ),
               text: l10n.get('tabRecurring'),
             ),
           ],
@@ -1961,8 +1971,7 @@ class SettingsScreen extends StatelessWidget {
     final output = await getTemporaryDirectory();
     final file = File('${output.path}/events_export.csv');
     await file.writeAsString(csvData);
-    await Share.shareXFiles([XFile(file.path)],
-        text: l10n.get('csvShareText'));
+    await Share.shareXFiles([XFile(file.path)], text: l10n.get('csvShareText'));
   }
 
   Future<void> _importCsv(BuildContext context) async {
