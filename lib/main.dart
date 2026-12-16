@@ -1971,15 +1971,20 @@ class SettingsScreen extends StatelessWidget {
     final output = await getTemporaryDirectory();
     final file = File('${output.path}/events_export.csv');
     await file.writeAsString(csvData);
-    await Share.shareXFiles([XFile(file.path)], text: l10n.get('csvShareText'));
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile(file.path)],
+        text: l10n.get('csvShareText'),
+      ),
+    );
   }
 
   Future<void> _importCsv(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
 
-    FilePickerResult? result;
+    List<PlatformFile> result;
     try {
-      result = await FilePicker.platform.pickFiles(
+      result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['csv'],
       );
@@ -1992,7 +1997,7 @@ class SettingsScreen extends StatelessWidget {
       return;
     }
 
-    if (result == null || result.files.single.name.isEmpty) return;
+    if (result.isEmpty || result.single.name.isEmpty) return;
     if (!context.mounted) return;
 
     bool overwrite = false;
@@ -2047,17 +2052,8 @@ class SettingsScreen extends StatelessWidget {
     if (!context.mounted) return;
 
     try {
-      final PlatformFile platformFile = result.files.single;
-
-      String csvContent = '';
-      if (platformFile.bytes != null) {
-        csvContent = utf8.decode(platformFile.bytes!);
-      } else if (platformFile.path != null) {
-        final file = File(platformFile.path!);
-        csvContent = await file.readAsString();
-      } else {
-        csvContent = await platformFile.xFile.readAsString();
-      }
+      final PlatformFile platformFile = result.single;
+      final csvContent = utf8.decode(await platformFile.readAsBytes());
 
       final fields = const CsvToListConverter().convert(csvContent);
 
